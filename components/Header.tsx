@@ -2,15 +2,16 @@ import { getDictionary, getLocale } from "@/lib/dictionary";
 import { localeNames, locales } from "@/lib/i18n";
 
 /*
- * L'en-tête : le nom, les deux ancres de l'accueil et le choix de la langue
- * (de simples liens vers /fr, /en, /es). Il reste en haut quand on défile,
+ * L'en-tête : le nom, les salles, le contact et le choix de la langue
+ * (de simples liens vers la même page en /fr, /en, /es). Il reste en haut quand on défile,
  * et la page passe derrière.
  */
 
-export default async function Header() {
+/** `chemin` : la page en cours, sans la langue (ex. "/salles/accueil"). */
+export default async function Header({ chemin = "" }: { chemin?: string }) {
   const [dict, current] = await Promise.all([getDictionary(), getLocale()]);
   const liens = [
-    { href: "#salles", label: dict.header.salles },
+    { href: `/${current}#salles`, label: dict.header.salles },
     { href: "#contact", label: dict.header.contact },
   ];
   const lien = "inline-flex min-h-11 items-center hover:text-accent";
@@ -38,7 +39,7 @@ export default async function Header() {
             {locales.map((locale) => (
               <li key={locale} className="not-first:before:content-['·']">
                 <a
-                  href={`/${locale}`}
+                  href={`/${locale}${chemin}`}
                   hrefLang={locale}
                   lang={locale}
                   title={localeNames[locale]}

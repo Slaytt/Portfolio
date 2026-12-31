@@ -1,7 +1,7 @@
 import { getDictionary, getLocale } from "@/lib/dictionary";
 
 /*
- * Le pied de page, qui sert aussi de section contact : qui je suis, et
+ * Le pied de page, qui sert aussi de section contact :
  * comment m'écrire.
  */
 
@@ -30,7 +30,6 @@ export default async function Footer() {
         <em>{contact.titreFin}</em>
       </h2>
       <div className="flex max-w-[56ch] flex-col items-start gap-4 leading-normal">
-        <p className="m-0">{contact.bio}</p>
         <p className="m-0">{contact.texte}</p>
         <a href={`mailto:${mail}`} className={`${souligne} text-lg break-all`}>
           {mail}

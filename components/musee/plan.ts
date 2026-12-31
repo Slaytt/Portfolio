@@ -16,7 +16,9 @@ export type Salle = {
   etiquette: [x: number, y: number];
   /** Bord de l'étiquette posé sur ce point : le texte s'étend de l'autre côté, quelle que soit la langue. */
   bord: "gauche" | "droite";
-  /** Page de la salle, sans la langue (ex. "/salles/calcul"). Sans lien, pas de bouton « Entrer ». */
+  /** Au survol, la phrase s'affiche au-dessus du nom, sur une ligne (quand une autre étiquette est juste dessous). */
+  phraseEnHaut?: boolean;
+  /** Page de la salle, sans la langue (ex. "/salles/calcul"), ou partie de l'accueil ("#accueil"). Sans lien, pas de bouton « Entrer ». */
   lien?: string;
   /** Salle fermée : murs pleins dans la 3D, absente des étiquettes et de la liste. */
   fermee?: boolean;
@@ -31,12 +33,12 @@ export type Salle = {
 const JARDIN = true;
 
 const SALLES: Salle[] = [
-  { id: "expo", modele: "expo", etiquette: [13.9, -27.6], bord: "droite" },
+  { id: "expo", modele: "expo", etiquette: [13.9, -27.6], bord: "droite", phraseEnHaut: true, lien: "/salles/amerique-du-sud" },
   { id: "calcul", modele: "calc", etiquette: [-14.7, -28.4], bord: "gauche" },
   { id: "atelier", modele: "atel", etiquette: [2.3, -21.8], bord: "droite" },
   { id: "machines", modele: "mach", etiquette: [19.7, 7.5], bord: "gauche" },
   { id: "reserves", modele: "res", etiquette: [-33.5, -7], bord: "droite" },
-  { id: "accueil", modele: "hall", etiquette: JARDIN ? [-19.5, 32.6] : [-18.2, 27.3], bord: "droite" },
+  { id: "accueil", modele: "hall", etiquette: JARDIN ? [-19.5, 32.6] : [-18.2, 27.3], bord: "droite", lien: "#accueil" },
   { id: "langage", modele: "lang", etiquette: [-30.1, 13.6], bord: "droite" },
   { id: "bioacoustique", modele: "bio", etiquette: [-30.1, 2.9], bord: "droite" },
 ];

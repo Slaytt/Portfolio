@@ -32,6 +32,23 @@
   --pied: #120a08;
 }
 
+/* Une salle obscure (l'exposition photo) : noire à toute heure. */
+.obscure {
+  color-scheme: dark;
+
+  --paper: #111110;
+  --label: #1c1c1a;
+  --ink: #edeae3;
+  --ink-muted: #a29e95;
+  --accent: #f08a6c;
+  --pied: #0a0a09;
+}
+
+/* Une photo agrandie : la page derrière ne défile plus. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* Déclarées comme des couleurs, ces variables peuvent glisser du jour à la nuit. */
 @property --paper { syntax: "<color>"; inherits: true; initial-value: #f3f1ec; }
 @property --label { syntax: "<color>"; inherits: true; initial-value: #fbfaf6; }
@@ -70,7 +87,7 @@
   --breakpoint-lg: 56.25rem;
 }
 
-/* Les ancres (#salles, #contact) s'arrêtent sous l'en-tête fixe, plus haut sur
+/* Les ancres (#accueil, #salles, #contact) s'arrêtent sous l'en-tête fixe, plus haut sur
    téléphone où il tient sur deux lignes. */
 html {
   scroll-padding-top: 7rem;
