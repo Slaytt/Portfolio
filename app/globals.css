@@ -50,6 +50,22 @@ body {
   color: var(--ink);
 }
 
+/* Le texte d'une salle glisse en place quand on s'en approche. */
+.apparait {
+  animation: apparait 0.5s ease-out both;
+}
+@keyframes apparait {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apparait {
+    animation: none;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
