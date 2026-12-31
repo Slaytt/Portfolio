@@ -2,64 +2,39 @@ import type { Dictionary } from "./fr";
 
 const es: Dictionary = {
   meta: {
-    description: "Portafolio: proyectos, CV y software.",
+    description:
+      "El museo imaginario de Téo Ranzi: bioacústica, lenguaje, computación, máquinas antiguas y fotografía.",
   },
   header: {
-    home: "Téo Ranzi, volver arriba",
     nav: "Navegación principal",
     languages: "Idioma",
-    passions: "Pasiones",
+    salles: "Salas",
     contact: "Contacto",
   },
-  hero: {
+  musee: {
+    titre: { avant: "Museo", italique: "imaginario", apres: "" },
     intro:
-      "Estudiante de matemáticas e informática en Aix-Marsella. Me interesan los sonidos del mar y los del lenguaje, y me gusta entender cómo funcionan las herramientas.",
-    scroll: "Desliza para sumergirte ↓",
-  },
-  passions: {
-    label: "bajo la superficie",
-    title: "Lo que me apasiona,",
-    titleEnd: "en imágenes de sonido.",
-    text: "Cada imagen es el espectrograma de un sonido ligado al tema: el tiempo se lee de izquierda a derecha y las frecuencias de abajo arriba.",
-    items: [
-      { title: "Bioacústica", sound: "clic de delfín", detail: "Detector NBHF, OceanKit, Hublot" },
-      { title: "Lingüística y PLN", sound: "vocales", detail: "Sesgo de género, Circuit Atlas" },
-      { title: "Videojuegos", sound: "onda cuadrada de 8 bits", detail: "Máquinas retro y consolas antiguas" },
-      { title: "Viajes y buceo", sound: "viento y pájaros", detail: "Sudamérica" },
-    ],
-  },
-  contact: {
-    title: "¿Un proyecto?",
-    titleEnd: "Hablemos.",
-    text: "Unas prácticas, una colaboración, una pregunta sobre alguno de mis proyectos: escríbeme.",
-  },
-  footer: {
-    mail: "Correo",
-    top: "Volver a la superficie ↑",
-  },
-  gauge: {
-    depth: "prof.",
-    surface: "superficie",
-    pressure: "presión",
-    temperature: "temp.",
-    light: "luz",
-    zone: "zona",
-    echo: "eco",
-    clickHint: "clic ↯",
-    zones: {
-      surface: "superficie",
-      epipelagic: "epipelágica",
-      mesopelagic: "mesopelágica",
-      bathypelagic: "batipelágica",
+      "Sonidos, imágenes, problemas de matemáticas y máquinas antiguas. Cada espacio abierto es una sala.",
+    canvas: "El museo imaginario en 3D, visto en corte. La lista de sus salas viene justo después.",
+    liste: "Salas del museo",
+    revoir: "Repetir la llegada",
+    aligner: "Volver a colocar",
+    salles: {
+      expo: { nom: "Sudamérica", texte: "Exposición temporal, fotografías" },
+      calcul: { nom: "Computación", texte: "Cook-Levin y la NP-completitud" },
+      atelier: { nom: "Taller", texte: "Lo que el procesamiento de señales ve en una foto" },
+      machines: { nom: "Máquinas antiguas", texte: "Retroinformática y consolas antiguas" },
+      reserves: { nom: "Depósito", texte: "Proyectos inacabados o abandonados" },
+      accueil: { nom: "Recepción", texte: "Escribirme, o solo saludar" },
+      langage: { nom: "Lenguaje", texte: "Sesgo de género en los diálogos de cine, Koda" },
+      bioacoustique: { nom: "Bioacústica", texte: "Clics de delfines, detector NBHF, OceanKit" },
     },
   },
-  sonar: {
-    echo: "eco {rtt} s → fondo a {distance} m",
-  },
-  konami: {
-    retro: "VOLVER AL SONAR",
-    hd: "MODO HD",
-    hdHint: "↑↑↓↓←→←→BA para volver",
+  contact: {
+    titre: "¿Un proyecto?",
+    titreFin: "Hablemos.",
+    bio: "Estudiante de matemáticas e informática en Aix-Marsella. Me interesan los sonidos del mar y los del lenguaje, y me gusta entender cómo funcionan las herramientas.",
+    texte: "Unas prácticas, una colaboración, una pregunta sobre alguno de mis proyectos: escríbeme.",
   },
 };
 

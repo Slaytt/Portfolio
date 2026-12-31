@@ -18,10 +18,3 @@ export const localeNames: Record<Locale, string> = {
   en: "English",
   es: "Español",
 };
-
-/** Nombre avec un nombre fixe de décimales, à la façon de la langue (1,5 / 1.5). */
-export const formatNumber = (locale: Locale, x: number, digits: number) =>
-  x.toLocaleString(locale, {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  });

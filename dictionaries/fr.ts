@@ -3,81 +3,52 @@
  * son type (`Dictionary`) est imposé à en.ts et es.ts, donc TypeScript
  * signale toute traduction manquante.
  *
- * Que des chaînes : ces textes passent aussi aux composants client (jauge,
- * sonar, Konami), qui ne peuvent recevoir que des données sérialisables.
- * D'où les trous `{rtt}` / `{distance}` à remplir plutôt que des fonctions.
+ * Que des chaînes : ces textes passent aussi aux composants client (le
+ * musée), qui ne peuvent recevoir que des données sérialisables.
  */
 
 const fr = {
   meta: {
-    description: "Portfolio : projets, CV et logiciels.",
+    description:
+      "Le musée imaginaire de Téo Ranzi : bioacoustique, langage, calcul, vieilles machines et photographie.",
   },
   header: {
-    home: "Téo Ranzi, retour en haut",
     nav: "Navigation principale",
     languages: "Langue",
-    passions: "Passions",
+    salles: "Salles",
     contact: "Contact",
   },
-  hero: {
+  musee: {
+    // Une ligne chacun ; seul `italique` est en italique. "" pour rien.
+    titre: { avant: "Musée", italique: "imaginaire", apres: "" },
     intro:
-      "Étudiant en maths et informatique à Aix-Marseille. Je m’intéresse aux sons de la mer et à ceux du langage, et j’aime comprendre comment les outils marchent.",
-    scroll: "Faites défiler pour plonger ↓",
-  },
-  passions: {
-    label: "sous la surface",
-    title: "Ce qui me passionne,",
-    titleEnd: "en images de sons.",
-    text: "Chaque image est le spectrogramme d’un son lié au sujet : on y lit le temps de gauche à droite et les fréquences de bas en haut.",
-    // Même ordre que les images dans app/[lang]/page.tsx.
-    items: [
-      { title: "Bioacoustique", sound: "clic de dauphin", detail: "Détecteur NBHF, OceanKit, Hublot" },
-      { title: "Linguistique & TAL", sound: "voyelles", detail: "Biais de genre, Circuit Atlas" },
-      { title: "Jeux vidéo", sound: "onde carrée 8 bits", detail: "Machines rétro et vieilles consoles" },
-      { title: "Voyage & plongée", sound: "vent et oiseaux", detail: "Amérique du Sud" },
-    ],
-  },
-  contact: {
-    title: "Un projet ?",
-    titleEnd: "Parlons-en.",
-    text: "Un stage, une collaboration, une question sur un de mes projets : écrivez-moi.",
-  },
-  footer: {
-    mail: "Mail",
-    top: "Remonter à la surface ↑",
-  },
-  gauge: {
-    depth: "prof.",
-    surface: "surface",
-    pressure: "pression",
-    temperature: "temp.",
-    light: "lumière",
-    zone: "zone",
-    echo: "écho",
-    clickHint: "clic ↯",
-    zones: {
-      surface: "surface",
-      epipelagic: "épipélagique",
-      mesopelagic: "mésopélagique",
-      bathypelagic: "bathypélagique",
+      "Des sons, des images, des problèmes de maths et de vieilles machines. Chaque pièce ouverte est une salle.",
+    canvas: "Le musée imaginaire en 3D, vu en coupe. La liste de ses salles est juste après.",
+    liste: "Salles du musée",
+    revoir: "Revoir l’arrivée",
+    aligner: "Remettre en place",
+    // Les clés sont les identifiants des salles dans components/musee/plan.ts.
+    salles: {
+      expo: { nom: "Amérique du Sud", texte: "Exposition temporaire, photographies" },
+      calcul: { nom: "Calcul", texte: "Cook-Levin et la NP-complétude" },
+      atelier: { nom: "Atelier", texte: "Ce que le traitement du signal voit dans une photo" },
+      machines: { nom: "Machines anciennes", texte: "Rétro-computing et vieilles consoles" },
+      reserves: { nom: "Réserves", texte: "Projets inachevés ou abandonnés" },
+      accueil: { nom: "Accueil", texte: "Écrire, ou juste dire bonjour" },
+      langage: { nom: "Langage", texte: "Biais de genre dans les dialogues de films, Koda" },
+      bioacoustique: { nom: "Bioacoustique", texte: "Clics de dauphins, détecteur NBHF, OceanKit" },
     },
   },
-  sonar: {
-    echo: "écho {rtt} s → fond à {distance} m",
-  },
-  konami: {
-    retro: "RETOUR AU SONAR",
-    hd: "MODE HD",
-    hdHint: "↑↑↓↓←→←→BA pour revenir",
+  contact: {
+    titre: "Un projet ?",
+    titreFin: "Parlons-en.",
+    bio: "Étudiant en maths et informatique à Aix-Marseille. Je m’intéresse aux sons de la mer et à ceux du langage, et j’aime comprendre comment les outils marchent.",
+    texte: "Un stage, une collaboration, une question sur un de mes projets : écrivez-moi.",
   },
 };
 
 // Même forme que le français, mais n'importe quel texte (pas les chaînes exactes).
-type Widen<T> = T extends string
-  ? string
-  : T extends readonly (infer U)[]
-    ? Widen<U>[]
-    : { [K in keyof T]: Widen<T[K]> };
+type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };
 
 export type Dictionary = Widen<typeof fr>;
 
