@@ -2,64 +2,38 @@ import type { Dictionary } from "./fr";
 
 const en: Dictionary = {
   meta: {
-    description: "Portfolio: projects, CV and software.",
+    description:
+      "Téo Ranzi’s imaginary museum: bioacoustics, language, computation, old machines and photography.",
   },
   header: {
-    home: "Téo Ranzi, back to top",
     nav: "Main navigation",
     languages: "Language",
-    passions: "Interests",
+    salles: "Rooms",
     contact: "Contact",
   },
-  hero: {
-    intro:
-      "Maths and computer science student in Aix-Marseille. I’m drawn to the sounds of the sea and the sounds of language, and I like understanding how tools actually work.",
-    scroll: "Scroll to dive ↓",
-  },
-  passions: {
-    label: "below the surface",
-    title: "What I’m into,",
-    titleEnd: "in pictures of sound.",
-    text: "Each image is the spectrogram of a sound tied to the topic: time runs from left to right, frequency from bottom to top.",
-    items: [
-      { title: "Bioacoustics", sound: "dolphin click", detail: "NBHF detector, OceanKit, Hublot" },
-      { title: "Linguistics & NLP", sound: "vowels", detail: "Gender bias, Circuit Atlas" },
-      { title: "Video games", sound: "8-bit square wave", detail: "Retro machines and old consoles" },
-      { title: "Travel & diving", sound: "wind and birds", detail: "South America" },
-    ],
-  },
-  contact: {
-    title: "Got a project?",
-    titleEnd: "Let’s talk.",
-    text: "An internship, a collaboration, a question about one of my projects: drop me a line.",
-  },
-  footer: {
-    mail: "Email",
-    top: "Back to the surface ↑",
-  },
-  gauge: {
-    depth: "depth",
-    surface: "surface",
-    pressure: "pressure",
-    temperature: "temp.",
-    light: "light",
-    zone: "zone",
-    echo: "echo",
-    clickHint: "click ↯",
-    zones: {
-      surface: "surface",
-      epipelagic: "epipelagic",
-      mesopelagic: "mesopelagic",
-      bathypelagic: "bathypelagic",
+  musee: {
+    titre: { avant: "", italique: "Imaginary", apres: "museum" },
+    intro: "Sounds, pictures, maths problems and old machines. Every open space is a room.",
+    canvas: "The imaginary museum in 3D, seen in cutaway. The list of its rooms comes right after.",
+    liste: "Museum rooms",
+    revoir: "Replay the arrival",
+    aligner: "Put it back",
+    salles: {
+      expo: { nom: "South America", texte: "Temporary exhibition, photographs" },
+      calcul: { nom: "Computation", texte: "Cook–Levin and NP-completeness" },
+      atelier: { nom: "Studio", texte: "What signal processing sees in a photo" },
+      machines: { nom: "Old machines", texte: "Retro computing and vintage consoles" },
+      reserves: { nom: "Storeroom", texte: "Unfinished or abandoned projects" },
+      accueil: { nom: "Front desk", texte: "Write to me, or just say hello" },
+      langage: { nom: "Language", texte: "Gender bias in film dialogue, Koda" },
+      bioacoustique: { nom: "Bioacoustics", texte: "Dolphin clicks, NBHF detector, OceanKit" },
     },
   },
-  sonar: {
-    echo: "echo {rtt} s → seafloor at {distance} m",
-  },
-  konami: {
-    retro: "BACK TO SONAR",
-    hd: "HD MODE",
-    hdHint: "↑↑↓↓←→←→BA to go back",
+  contact: {
+    titre: "Got a project?",
+    titreFin: "Let’s talk.",
+    bio: "Maths and computer science student in Aix-Marseille. I’m drawn to the sounds of the sea and the sounds of language, and I like understanding how tools actually work.",
+    texte: "An internship, a collaboration, a question about one of my projects: drop me a line.",
   },
 };
 
