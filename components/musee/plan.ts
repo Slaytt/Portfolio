@@ -46,8 +46,11 @@ export const sallesOuvertes = SALLES.filter((salle) => !salle.fermee).map(
   ({ etiquette: [x, y], ...salle }): Salle => ({ ...salle, etiquette: [x, JARDIN ? y - 3.55 : y] }),
 );
 
-/** Une pièce posée dans le musée : un modèle, une position, et la salle qu'elle représente. */
-export type Piece = { id?: IdSalle; m: string; p: [number, number, number] };
+/**
+ * Une pièce posée dans le musée : un modèle, une position, et la salle qu'elle représente.
+ * `dedans` : salle ouverte ou escalier intérieur, donc éclairé par une lampe la nuit.
+ */
+export type Piece = { id?: IdSalle; m: string; p: [number, number, number]; dedans?: boolean };
 
 /*
  * L'empilement, dans l'ordre où les pièces se posent à l'arrivée. Ces lignes
@@ -55,7 +58,7 @@ export type Piece = { id?: IdSalle; m: string; p: [number, number, number] };
  *   m : modèle · f : modèle de la salle fermée · p : position ·
  *   entre : escalier, présent seulement si toutes ces salles sont ouvertes.
  */
-const EMPILEMENT: (Piece & { f?: string; entre?: IdSalle[] })[] = [
+const EMPILEMENT: (Piece & { f?: string; entre?: IdSalle[]; dehors?: boolean })[] = [
   ...(JARDIN ? [{ m: "jardin", p: [-6, -4, 0] } satisfies Piece] : []),
   { id: "accueil", m: "hall", f: "f_hall", p: [0, 0, 0] },
   { m: "m4", p: [-4, -4, 7] },
@@ -72,7 +75,7 @@ const EMPILEMENT: (Piece & { f?: string; entre?: IdSalle[] })[] = [
   { id: "calcul", m: "calc", f: "f_calc", p: [-12, 8, 35] },
   { id: "expo", m: "expo", f: "f_expo", p: [12, -12, 31.5] },
   { m: "e6", p: [4, 4, 0], entre: ["accueil"] },
-  { m: "e0", p: [12, 12, 14], entre: ["bioacoustique"] },
+  { m: "e0", p: [12, 12, 14], entre: ["bioacoustique"], dehors: true },
   { m: "e5", p: [0, -4, 17.5] },
   { m: "e2", p: [-4, 4, 24.5] },
   { m: "e1", p: [4, 20, 17.5], entre: ["bioacoustique", "reserves"] },
@@ -84,9 +87,9 @@ const ouverte = (id: IdSalle) => sallesOuvertes.find((salle) => salle.id === id)
 
 /** Les pièces à dessiner, en remplaçant les salles fermées par leur version murée. */
 export const pieces: Piece[] = EMPILEMENT.filter((piece) => piece.entre?.every(ouverte) ?? true).map(
-  ({ id, m, f, p }) => {
+  ({ id, m, f, p, entre, dehors }) => {
     const salle = id && ouverte(id);
-    return salle ? { id, m: salle.modele, p } : { m: f ?? m, p };
+    return salle ? { id, m: salle.modele, p, dedans: true } : { m: f ?? m, p, dedans: Boolean(entre) && !dehors };
   },
 );
 

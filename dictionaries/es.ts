@@ -22,6 +22,7 @@ const es: Dictionary = {
     aligner: "Volver a colocar",
     retour: "Volver al museo",
     entrer: "Entrar en la sala",
+    heure: "Hora del museo",
     salles: {
       expo: { nom: "Sudamérica", texte: "Exposición temporal, fotografías" },
       calcul: { nom: "Computación", texte: "Cook-Levin y la NP-completitud" },

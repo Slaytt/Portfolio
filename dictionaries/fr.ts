@@ -30,6 +30,7 @@ const fr = {
     aligner: "Remettre en place",
     retour: "Retour au musée",
     entrer: "Entrer dans la salle",
+    heure: "Heure du musée",
     // Les clés sont les identifiants des salles dans components/musee/plan.ts.
     salles: {
       expo: { nom: "Amérique du Sud", texte: "Exposition temporaire, photographies" },

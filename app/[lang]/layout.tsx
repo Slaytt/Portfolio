@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { getDictionary, getLocale } from "@/lib/dictionary";
+import { scriptNuit } from "@/lib/heure";
 import { locales } from "@/lib/i18n";
 import "../globals.css";
 
@@ -45,8 +46,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html
       lang={await getLocale()}
       className={`${instrumentSans.variable} ${instrumentSerif.variable} antialiased`}
+      suppressHydrationWarning // `data-nuit` est posé par le script, avant React
     >
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <script dangerouslySetInnerHTML={{ __html: scriptNuit }} />
+        {children}
+      </body>
     </html>
   );
 }

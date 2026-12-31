@@ -21,6 +21,7 @@ const en: Dictionary = {
     aligner: "Put it back",
     retour: "Back to the museum",
     entrer: "Enter the room",
+    heure: "Time at the museum",
     salles: {
       expo: { nom: "South America", texte: "Temporary exhibition, photographs" },
       calcul: { nom: "Computation", texte: "Cook–Levin and NP-completeness" },

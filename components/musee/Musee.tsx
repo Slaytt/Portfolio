@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/dictionaries/fr";
+import { estNuit, maintenant } from "@/lib/heure";
 import type { Locale } from "@/lib/i18n";
+import Cadran from "./Cadran";
 import { lancerMusee, type Modeles, type Moteur } from "./moteur";
 import { pieces, sallesOuvertes, type IdSalle } from "./plan";
 
@@ -17,6 +19,10 @@ import { pieces, sallesOuvertes, type IdSalle } from "./plan";
 
 const bouton = "min-h-11 border-[1.5px] border-ink px-4.5 text-[15px] font-medium";
 
+/** 18.5 → « 18:30 », ou « 6:30 PM » en anglais. */
+const enClair = (heure: number, locale: Locale) =>
+  new Date(2000, 0, 1, 0, Math.round(heure * 60)).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
+
 type Props = { locale: Locale; text: Dictionary["musee"] };
 
 export default function Musee({ locale, text }: Props) {
@@ -26,6 +32,8 @@ export default function Musee({ locale, text }: Props) {
   const [cale, setCale] = useState(true); // le musée est-il de face ?
   const [sans3D, setSans3D] = useState(false);
   const [visitee, setVisitee] = useState<IdSalle | null>(null); // la salle dont on s'est approché
+  const [heure, setHeure] = useState<number | null>(null); // connue seulement chez le visiteur
+  const heureChoisie = useRef(false); // a-t-il tourné le cadran ?
   const haut = useRef<HTMLElement>(null);
   const retour = useRef<HTMLButtonElement>(null);
   const salle = sallesOuvertes.find(({ id }) => id === visitee);
@@ -44,11 +52,13 @@ export default function Musee({ locale, text }: Props) {
         modeles,
         pieces,
         etiquettes: etiquettes.current,
+        heure: maintenant(),
         surVisite: setVisitee,
         surCalage: setCale,
       });
-      if (moteur.current) moteur.current.arrivee();
-      else setSans3D(true);
+      if (!moteur.current) return setSans3D(true);
+      moteur.current.arrivee();
+      if (!heureChoisie.current) setHeure(maintenant());
     }
 
     ouvre().catch((erreur) => {
@@ -64,6 +74,20 @@ export default function Musee({ locale, text }: Props) {
       setVisitee(null);
     };
   }, []);
+
+  // La lumière suit l'horloge, tant que le visiteur n'a pas choisi son heure.
+  useEffect(() => {
+    const horloge = setInterval(() => {
+      if (!heureChoisie.current) setHeure((h) => (h === null ? h : maintenant()));
+    }, 60_000);
+    return () => clearInterval(horloge);
+  }, []);
+
+  useEffect(() => {
+    if (heure === null) return;
+    document.documentElement.toggleAttribute("data-nuit", estNuit(heure));
+    moteur.current?.regle(heure);
+  }, [heure]);
 
   // Échap : revenir au musée entier.
   useEffect(() => {
@@ -101,7 +125,7 @@ export default function Musee({ locale, text }: Props) {
               ref={toile}
               role="img"
               aria-label={text.canvas}
-              className="absolute inset-0 size-full cursor-grab touch-pan-y text-accent active:cursor-grabbing"
+              className="absolute inset-0 size-full cursor-grab touch-pan-y text-facade active:cursor-grabbing"
             />
             {/* Le moteur place cette boîte au centre du musée et y écrit `--u` (pixels par unité).
                 Les noms sont déjà dans la liste : inutile de les lire deux fois. */}
@@ -135,7 +159,7 @@ export default function Musee({ locale, text }: Props) {
 
         <div className="pointer-events-none relative flex flex-col items-start gap-5">
           {/* Le texte d'accueil, remplacé par celui de la salle pendant une visite. */}
-          <div aria-live="polite" className="lg:max-w-[clamp(200px,22vw,300px)]">
+          <div aria-live="polite" className="max-lg:pr-28 lg:max-w-[clamp(200px,22vw,300px)]">
             {salle ? (
               <div key={salle.id} className="apparait">
                 <h2 className="m-0 font-serif text-[clamp(32px,3.2vw,44px)] leading-none font-normal">
@@ -148,7 +172,7 @@ export default function Musee({ locale, text }: Props) {
             )}
           </div>
           {!sans3D && (
-            <div className="pointer-events-auto flex flex-wrap gap-3">
+            <div className="-mt-14 flex w-full items-end justify-between gap-x-5 *:pointer-events-auto lg:-mt-18">
               {salle?.lien && (
                 <Link href={`/${locale}${salle.lien}`} className={`${bouton} inline-flex items-center bg-ink text-paper hover:bg-accent`}>
                   {text.entrer}
@@ -157,6 +181,17 @@ export default function Musee({ locale, text }: Props) {
               <button ref={retour} type="button" onClick={appuie} className={`${bouton} cursor-pointer bg-paper hover:bg-ink hover:text-paper`}>
                 {salle ? text.retour : cale ? text.revoir : text.aligner}
               </button>
+              {heure !== null && (
+                <Cadran
+                  heure={heure}
+                  enClair={enClair(heure, locale)}
+                  nom={text.heure}
+                  surHeure={(h) => {
+                    heureChoisie.current = true;
+                    setHeure(h);
+                  }}
+                />
+              )}
             </div>
           )}
         </div>
