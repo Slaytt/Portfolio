@@ -13,6 +13,7 @@ const fr = {
       "Le musée imaginaire de Téo Ranzi : bioacoustique, langage, calcul, vieilles machines et photographie.",
   },
   header: {
+    portfolio: "portfolio",
     nav: "Navigation principale",
     languages: "Langue",
     salles: "Salles",
@@ -27,6 +28,8 @@ const fr = {
     liste: "Salles du musée",
     revoir: "Revoir l’arrivée",
     aligner: "Remettre en place",
+    retour: "Retour au musée",
+    entrer: "Entrer dans la salle",
     // Les clés sont les identifiants des salles dans components/musee/plan.ts.
     salles: {
       expo: { nom: "Amérique du Sud", texte: "Exposition temporaire, photographies" },

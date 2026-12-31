@@ -6,6 +6,7 @@ const en: Dictionary = {
       "Téo Ranzi’s imaginary museum: bioacoustics, language, computation, old machines and photography.",
   },
   header: {
+    portfolio: "portfolio",
     nav: "Main navigation",
     languages: "Language",
     salles: "Rooms",
@@ -18,6 +19,8 @@ const en: Dictionary = {
     liste: "Museum rooms",
     revoir: "Replay the arrival",
     aligner: "Put it back",
+    retour: "Back to the museum",
+    entrer: "Enter the room",
     salles: {
       expo: { nom: "South America", texte: "Temporary exhibition, photographs" },
       calcul: { nom: "Computation", texte: "Cook–Levin and NP-completeness" },

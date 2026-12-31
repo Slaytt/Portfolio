@@ -1,0 +1,66 @@
+import re as _re
+DEB,SUITE=open('v13.py').read().split("# ---------- volumes fermés",1)
+exec(DEB)
+W14=open('v14.py').read()
+exec(W14[W14.index("def borne"):W14.index("x.box(7.6,.6")])
+# accueil 16x20
+g=n()
+for i in range(15):
+    for j in range(19):
+        if (i+j)%2==0: g.poly([(i+.2,j+.2),(i+1.2,j+.2),(i+1.2,j+1.2),(i+.2,j+1.2)],'t')
+g.box(8.6,10.4,0,2.4,2.4,1.1,xf='t2')
+for q in((8.8,10.6,.8,1.1),(9.8,10.6,.8,.6),(8.8,11.6,.8,.7),(9.8,11.6,.8,1)): g.box(q[0],q[1],1.1,q[2],q[2],q[3],xf='k')
+g.box(9.2,16.8,0,4.6,1,1.25,yf='k'); g.text('y',17.8,9.85,.34,1.05,'Accueil','tp')
+g.person(11.2,15.8,k=0); g.person(14.7,18.4,k=2,flip=-1); g.person(7.4,12.8,k=3); g.person(10,14,k=1,flip=-1); g.person(4.4,17,k=0,h=.65); g.person(3.6,16.6,k=3)
+g.plant(1.2,18.4,r=1.2); g.person(14,8,k=1); g.person(13.6,12,k=2)
+salle('hall',16,20,[(g,0,0,0)],post=[(12.2,15.4),(7.4,19.4),(15.4,.5)])
+# exposition 20x12, deux grands murs
+g=n()
+g.frame('y',0,.9,1.3,4.6,3.6,'mont');g.frame('y',0,6.4,3.2,3,1.9,'sel');g.frame('y',0,6.4,1,3,1.7,'mer');g.frame('y',0,10.3,1.1,2.6,4,'cactus');g.frame('y',0,13.8,1.4,4.8,3.4,'bandes')
+g.frame('x',0,.9,1.4,4.2,3.3,'mer');g.frame('x',0,6,3.1,2.4,1.8,'mont');g.frame('x',0,6,1,2.4,1.7,'sel');g.frame('x',0,9,1.3,2.2,3.5,'cactus')
+for y0,x0 in((4.6,4),(4.6,12)): g.box(x0,y0,.4,3,.9,.18,xf='k',yf='k');g.box(x0+.2,y0+.15,0,.2,.6,.4);g.box(x0+2.6,y0+.15,0,.2,.6,.4)
+for q in((3,2.2,0),(9.4,2.4,3),(10.2,2.6,2),(16,2.4,1),(2,8.6,3),(7.4,8.8,0),(17.6,9,2),(16.8,9.4,0)): g.person(q[0],q[1],k=q[2],flip=1 if q[0]!=10.2 else -1)
+for q in((11.4,8),(12.2,7.8),(11.9,8.7)): g.line((q[0],q[1],0),(11.8,8.1,1.5),c='l2')
+g.box(11.45,7.85,1.5,.7,.5,.5,xf='k'); g.person(12.6,9.4,k=0,flip=-1); g.plant(18.6,1,r=1); g.plant(1,10.8,r=.9)
+salle('expo',20,12,[(g,0,0,0)])
+g=n()
+for u,w,a_,h in((8.6,1.5,3.6,2.6),(13,1.2,2.4,3.4),(16.2,1.5,3,2.4)): g.rect('y',0,u,w,a_,h,'lo')
+g.text('y',0,.9,1.8,2.7,'Bientôt'); g.rect('x',0,2,1.4,5,3,'lo')
+for q in(0,1.1): g.line((10+q,3,0),(10+q,1,4.6),c='l3')
+for i in range(1,8): g.line((10,3-.25*i,.57*i),(11.1,3-.25*i,.57*i),c='l2')
+g.box(5,5,0,1.9,1.9,1.5);g.box(5.2,5.2,1.5,1.1,1.1,1.1);g.box(14,6,0,1.7,1.7,1.7);g.box(16.6,8,0,1.3,1.3,1.3); g.person(11.6,4.4,k=1); g.person(7.8,7,k=3,flip=-1)
+salle('vide',20,12,[(g,0,0,0)])
+# bioacoustique 12x12
+x=n(); x.person(3,7.4,k=0); x.person(10.4,8,k=2,flip=-1)
+salle('bio',12,12,[(rooms['bio'],0,0,0),(x,0,0,0)],post=[(3.5,11.5)])
+# atelier 20x12 : le mur visible est à gauche
+x=n(); x.frame('x',0,8.7,1.3,2.5,3.4,'cactus'); easel2(x,8.6,6.8,'mer'); x.person(10,8.4,k=1); easel2(x,12.8,8.2,'cactus'); x.person(14.2,9.8,k=0,flip=-1); x.bench(8.6,9.8,3,.9); easel2(x,16.4,8.6,'bandes'); x.person(17.8,10.2,k=3); x.plant(18.4,1.2,r=1); x.box(15,3,0,3,1.6,1,xf='t2'); x.box(15.4,3.3,1,.6,.6,.9,xf='k'); x.box(16.6,3.4,1,.6,.6,.6,xf='k')
+salle('atel',20,12,[(rooms['atel'],0,0,0),(x,0,0,0)],post=[(19.4,7.4)])
+x=n()
+for q in((1,8.6),(2.8,8.6),(7.4,7.6),(9.2,7.6)): borne(*q)
+x.person(3.4,10.6,k=1); x.person(8.2,9.6,k=3); x.person(9.9,9.9,k=0); x.rect('y',0,7.6,1,3.4,3.4,'k')
+for i,t in enumerate(['READY.','10 PRINT','20 GOTO 10']): x.anime(7,i+.5); x.text('y',0,7.85,3.5-i*.9,.72,t,'tp'); x.fin()
+exec(DEB[DEB.index("rooms={}; exec(code)"):DEB.index("base=rooms")])
+salle('mach',12,12,[(rooms['mach'],0,0,0),(x,0,0,0)],post=[(11.5,11.5),(11.5,4)],h=10.5)
+salle('lang',8,12,[(rooms['lang'],0,0,0)],post=[(7.5,7.5)])
+# --- l'arrangement 50
+CC=SUITE.split("PL=[]",1); geo=CC[0]; geo=geo[geo.index('SA='):]
+def sub(p,r):
+    global geo; geo=_re.sub(p,lambda m:r,geo,flags=_re.M)
+sub(r"^SA=.*$","SA={0:(0,0,0,5,4,2),1:(-2,3,2,6,2,2),2:(4,0,2,3,2,3),3:(-3,2,4,3,3,3),4:(-1,-1,2,4,2,3),5:(1,-4,5,2,5,2),6:(-1,-2,5,2,2,3),7:(3,-1,5,3,3,2),8:(-2,1,7,3,5,2),9:(4,-2,7,2,2,2),10:(-3,3,9,3,5,2),11:(2,-3,7,2,2,5)}")
+sub(r"^OUV=.*$","OUV={'hall':(0,0),'mach':(3,0),'expo':(10,0),'bio':(7,0),'lang':(2,1),'calc':(11,3),'res':(9,0),'atel':(8,0)}")
+sub(r"^ESC=.*$","ESC={'e0':(3,3,4,0,-1,1,1),'e1':(5,1,5,0,-1,2,0),'e2':(1,-1,7,-1,0,1,0),'e4':(-1,1,7,0,1,2,0),'e5':(-1,0,5,1,0,2,0),'e6':(1,1,0,0,1,2,0)}")
+exec(geo)
+f14=W14[W14.index("fn=fn.replace"):W14.index("exec(fn)")]
+fn="PL=[]"+CC[1][:CC[1].index("ferme('m0'")]
+exec(f14)
+fn=fn.replace("k=='e1'","k in('e1','e4')").replace("k!='e1'","k not in('e1','e4')").replace("toit=k in('bio','lang','calc','res')","toit=k in('calc','res')").replace("w,d,2,toit","w,d,3 if k=='mach' else 2,toit")
+exec(fn)
+def bas(i,nom,h): x,y,z,w,d,_=SA[i]; ferme(nom,x,y,z,w,d,h)
+ouverte('hall','accueil'); ferme('m4',*SA[4]); ferme('m1',*SA[1]); bas(2,'m2',1); ouverte('lang','langage'); ouverte('mach','machines')
+ferme('m5',*SA[5]); W['m6']=masse(*SA[6],toit=True); PL.append({'m':'m6','p':pos(*SA[6][:3])})
+ouverte('bio','bioacoustique'); ouverte('atel','atelier'); ouverte('res','reserves'); bas(11,'m11',3); ouverte('calc','calcul'); ouverte('expo','expo')
+t=W['m1']; t.person(5.4,17,7,k=3); t.person(6,18.2,7,k=0,flip=-1); t.plant(1.2,14.4,7,r=1); t.plant(6.6,3,7,r=1); t.box(3,20.4,7.4,3,.9,.18,xf='k',yf='k');t.box(3.2,20.55,7,.2,.6,.4);t.box(5.6,20.55,7,.2,.6,.4)
+t=W['m5']; t.person(13,5,7,k=1); t.plant(17.6,1.4,7,r=.9)
+esc('e6',['accueil']); esc('e0',['bioacoustique']); esc('e5',[]); esc('e2',[]); esc('e1',['bioacoustique','reserves'],True); esc('e4',['atelier','expo'],True)
+exec(CC[1][CC[1].index("R=lambda"):].replace("v13.json","v15.json").replace("v13p.json","v15p.json"))

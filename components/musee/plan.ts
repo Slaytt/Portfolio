@@ -16,40 +16,47 @@ export type Salle = {
   etiquette: [x: number, y: number];
   /** Bord de l'étiquette posé sur ce point : le texte s'étend de l'autre côté, quelle que soit la langue. */
   bord: "gauche" | "droite";
-  /** Page de la salle, sans la langue (ex. "/salles/calcul"). Sans lien, la salle n'est pas cliquable. */
+  /** Page de la salle, sans la langue (ex. "/salles/calcul"). Sans lien, pas de bouton « Entrer ». */
   lien?: string;
   /** Salle fermée : murs pleins dans la 3D, absente des étiquettes et de la liste. */
   fermee?: boolean;
 };
 
 /*
- * Pour ouvrir une page : ajouter `lien`. La salle devient cliquable partout
- * (3D, étiquette, liste). L'exposition temporaire garde toujours la même place ;
+ * Cliquer une salle s'en approche. Quand sa page existe, ajouter `lien` : un
+ * bouton « Entrer » apparaît pendant la visite. L'exposition temporaire garde toujours la même place ;
  * entre deux expos, mettre `modele: "vide"` (accrochage en cours).
  */
+/** Le jardin au pied du musée. `false` : le musée flotte, un peu plus grand à l'écran. */
+const JARDIN = true;
+
 const SALLES: Salle[] = [
   { id: "expo", modele: "expo", etiquette: [13.9, -27.6], bord: "droite" },
   { id: "calcul", modele: "calc", etiquette: [-14.7, -28.4], bord: "gauche" },
   { id: "atelier", modele: "atel", etiquette: [2.3, -21.8], bord: "droite" },
   { id: "machines", modele: "mach", etiquette: [19.7, 7.5], bord: "gauche" },
   { id: "reserves", modele: "res", etiquette: [-33.5, -7], bord: "droite" },
-  { id: "accueil", modele: "hall", etiquette: [-18.2, 27.3], bord: "droite" },
+  { id: "accueil", modele: "hall", etiquette: JARDIN ? [-19.5, 32.6] : [-18.2, 27.3], bord: "droite" },
   { id: "langage", modele: "lang", etiquette: [-30.1, 13.6], bord: "droite" },
   { id: "bioacoustique", modele: "bio", etiquette: [-30.1, 2.9], bord: "droite" },
 ];
 
-export const sallesOuvertes = SALLES.filter((salle) => !salle.fermee);
+export const sallesOuvertes = SALLES.filter((salle) => !salle.fermee).map(
+  // Avec le jardin, le centre de l'image descend : les étiquettes remontent d'autant.
+  ({ etiquette: [x, y], ...salle }): Salle => ({ ...salle, etiquette: [x, JARDIN ? y - 3.55 : y] }),
+);
 
 /** Une pièce posée dans le musée : un modèle, une position, et la salle qu'elle représente. */
 export type Piece = { id?: IdSalle; m: string; p: [number, number, number] };
 
 /*
  * L'empilement, dans l'ordre où les pièces se posent à l'arrivée. Ces lignes
- * viennent du générateur Python (`v15p.json`), d'où les noms courts :
+ * viennent du générateur Python (dossier generateur/), d'où les noms courts :
  *   m : modèle · f : modèle de la salle fermée · p : position ·
  *   entre : escalier, présent seulement si toutes ces salles sont ouvertes.
  */
 const EMPILEMENT: (Piece & { f?: string; entre?: IdSalle[] })[] = [
+  ...(JARDIN ? [{ m: "jardin", p: [-6, -4, 0] } satisfies Piece] : []),
   { id: "accueil", m: "hall", f: "f_hall", p: [0, 0, 0] },
   { m: "m4", p: [-4, -4, 7] },
   { m: "m1", p: [12, -8, 7] },
@@ -70,6 +77,7 @@ const EMPILEMENT: (Piece & { f?: string; entre?: IdSalle[] })[] = [
   { m: "e2", p: [-4, 4, 24.5] },
   { m: "e1", p: [4, 20, 17.5], entre: ["bioacoustique", "reserves"] },
   { m: "e4", p: [4, -4, 24.5], entre: ["atelier", "expo"] },
+  ...(JARDIN ? [{ m: "cascade", p: [12, -8, 7] } satisfies Piece] : []),
 ];
 
 const ouverte = (id: IdSalle) => sallesOuvertes.find((salle) => salle.id === id);
@@ -83,5 +91,5 @@ export const pieces: Piece[] = EMPILEMENT.filter((piece) => piece.entre?.every(o
 );
 
 /** Le point que vise la caméra, et la taille du musée vu de face (en unités). */
-export const CENTRE: [number, number, number] = [10.9925, 4.9925, 21];
-export const TAILLE = { largeur: 65.82, hauteur: 62 };
+export const CENTRE: [number, number, number] = [10.9925, 4.9925, JARDIN ? 17.45 : 21];
+export const TAILLE = { largeur: 65.82, hauteur: JARDIN ? 69.1 : 62 };
