@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Toutes les couleurs du site. La 3D lit `--accent` ici aussi : on change une
+ * Toutes les couleurs du site. La 3D lit `--facade` ici aussi : on change une
  * ligne, et le musée entier change de teinte.
  */
 :root {
@@ -11,9 +11,58 @@
   --label: #fbfaf6; /* étiquettes, un peu plus claires que le fond */
   --ink: #161616;
   --ink-muted: #5e5b55;
-  --accent: #b8361c; /* terre cuite des façades : musée et titre */
+  --accent: #b8361c; /* titre, survols : la terre cuite des façades */
+  --facade: #b8361c; /* le musée 3D ; la nuit, c'est le moteur qui l'assombrit */
+  --creme: #fbfaf6; /* texte du pied de page, clair jour et nuit */
   --rose: #ecd8d0; /* murs intérieurs du musée : fond de la liste des salles */
-  --brun: #42130a; /* fenêtres du musée : fond du pied de page */
+  --brun: #42130a; /* fenêtres du musée, part de nuit du cadran */
+  --pied: #42130a; /* fond du pied de page */
+}
+
+/* La nuit (heures dans lib/heure.ts) : l'attribut est posé sur <html>. */
+:root[data-nuit] {
+  color-scheme: dark;
+
+  --paper: #1b0f0c;
+  --label: #2c1812;
+  --ink: #f5ebe0;
+  --ink-muted: #bba89c;
+  --accent: #f0724d;
+  --rose: #291510;
+  --pied: #120a08;
+}
+
+/* Une salle obscure (l'exposition photo) : noire à toute heure. */
+.obscure {
+  color-scheme: dark;
+
+  --paper: #111110;
+  --label: #1c1c1a;
+  --ink: #edeae3;
+  --ink-muted: #a29e95;
+  --accent: #f08a6c;
+  --pied: #0a0a09;
+}
+
+/* Une photo agrandie : la page derrière ne défile plus. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Déclarées comme des couleurs, ces variables peuvent glisser du jour à la nuit. */
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #f3f1ec; }
+@property --label { syntax: "<color>"; inherits: true; initial-value: #fbfaf6; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #161616; }
+@property --ink-muted { syntax: "<color>"; inherits: true; initial-value: #5e5b55; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #b8361c; }
+@property --pied { syntax: "<color>"; inherits: true; initial-value: #42130a; }
+@property --rose { syntax: "<color>"; inherits: true; initial-value: #ecd8d0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    transition: 1s ease-in-out;
+    transition-property: --paper, --label, --ink, --ink-muted, --accent, --rose, --pied;
+  }
 }
 
 /* Rend ces variables utilisables en classes Tailwind : `bg-paper`, `text-accent`... */
@@ -23,8 +72,11 @@
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-accent: var(--accent);
+  --color-facade: var(--facade);
+  --color-creme: var(--creme);
   --color-rose: var(--rose);
   --color-brun: var(--brun);
+  --color-pied: var(--pied);
 
   --font-sans: var(--font-instrument-sans);
   --font-serif: var(--font-instrument-serif);
@@ -35,7 +87,7 @@
   --breakpoint-lg: 56.25rem;
 }
 
-/* Les ancres (#salles, #contact) s'arrêtent sous l'en-tête fixe, plus haut sur
+/* Les ancres (#accueil, #salles, #contact) s'arrêtent sous l'en-tête fixe, plus haut sur
    téléphone où il tient sur deux lignes. */
 html {
   scroll-padding-top: 7rem;

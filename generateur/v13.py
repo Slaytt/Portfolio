@@ -17,6 +17,7 @@ class M(G3):
     def arch(s,pl,k,u,w,L,H,sgn):
         e=.03*sgn; p=[(u-L/2,w),(u+L/2,w)]+[(u+L/2*math.cos(t*math.pi/10),w+H-L/2+L/2*math.sin(t*math.pi/10)) for t in range(11)]
         s.face([s.pt(pl,k+e,*q) for q in p],'tr',0)
+        for q in(((u,w),(u,w+H)),((u-L/2,w+H*.55),(u+L/2,w+H*.55))): s.face([s.pt(pl,k+2*e,*c) for c in q],'tr',0,False)  # croisillon, visible quand la fenêtre est allumée
     def shell(s,A,B,post=False,h=7,porte=None):
         T=.4
         s.mbox(0,0,0,A,B,.5,'w flo'); 

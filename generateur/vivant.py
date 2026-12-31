@@ -33,6 +33,10 @@ def arbre(g,x,y,r=1.3,h=3.4):
     g.fin()
 def buisson(g,x,y,r=.7):
     g.anime(1,round((x*2+y)%6.28,2)); g.bill((x,y,0),[(-r,0)]+[(r*(.9+.16*abs(math.sin(2.5*a)))*math.cos(math.pi-a),r*1.1*(.9+.16*abs(math.sin(2.5*a)))*math.sin(a)) for a in(i*math.pi/30 for i in range(1,30))]+[(r,0)],'w'); g.fin()
+FC['lan']=11   # lanterne : blanche le jour, allumée la nuit
+def lampadaire(g,x,y,h=3.1,z=0):
+    g.bill((x,y,z),[(-.07,0),(.07,0),(.07,h),(-.07,h)],'k'); g.bill((x,y,z),[(-.24,0),(.24,0),(.12,.2),(-.12,.2)],'k')
+    g.bill((x,y,z),[(.36*math.cos(a),h+.3+.36*math.sin(a)) for a in(i*math.pi/12 for i in range(24))],'lan')
 g=n(); g.mbox(0,0,-1.1,LA,LB,1.1,'t2')
 # allées : autour du hall, puis vers les bords
 for a in([(22,3),(23.6,3),(23.6,25.6),(5,25.6),(5,24),(22,24)],[(12.6,25.6),(15.2,25.6),(15.2,30),(12.6,30)],[(23.6,17.2),(28,17.2),(28,19.4),(23.6,19.4)]): g.poly([(x,y,.01) for x,y in a],'w')
@@ -52,9 +56,12 @@ for _ in range(46):   # brins d'herbe, hors des allées et de la mare
     x,y=rj.uniform(.6,27.4),rj.uniform(.6,29.4)
     if (y>26 and not 12<x<15.8) or (x<4.6 and y>13) or (x>24 and y>20):
         for d in(-.12,0,.12): g.line((x,y,.02),(x+d,y-d,.34),c='l')
+for x,y in((4.4,20.6),(11.9,26.2),(20.4,26.1),(24.3,19.9),(24.2,2.6),(23.9,9.2)): lampadaire(g,x,y)
 g.bench(18.2,26.4,2.4,.8)
 g.person(8,24.8,k=2,va=(12.5,0,0)); g.person(22.8,6,k=0,va=(0,14,0)); g.person(14,28.6,k=3,va=(0,-3.4,0)); g.person(24.4,14.9,k=1); g.person(18.9,25.9,k=0,flip=-1)
 W['jardin']=g
+lampadaire(W['m1'],7.2,14.4,2.3,7)   # sur la terrasse, à côté du bassin de la cascade
+lampadaire(W['m5'],18.6,4.5,2.3,7)   # sur la petite terrasse du haut
 
 # --- la cascade : d'un bassin sur la terrasse de m1 (même repère que m1, terrasse à z=7) jusqu'à la mare
 g=n(); y0,y1,CX,BAS=11.15,12.85,8.55,-6.93

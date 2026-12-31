@@ -1,7 +1,7 @@
 import { getDictionary, getLocale } from "@/lib/dictionary";
 
 /*
- * Le pied de page, qui sert aussi de section contact : qui je suis, et
+ * Le pied de page, qui sert aussi de section contact :
  * comment m'écrire.
  */
 
@@ -22,7 +22,7 @@ export default async function Footer() {
   return (
     <footer
       id="contact"
-      className="grid gap-x-8 gap-y-8 bg-brun px-6 py-10 text-label selection:bg-label selection:text-brun [&_:focus-visible]:outline-label lg:py-14 lg:grid-cols-2 lg:px-12"
+      className="grid gap-x-8 gap-y-8 bg-pied px-6 py-10 text-creme selection:bg-creme selection:text-brun [&_:focus-visible]:outline-creme lg:py-14 lg:grid-cols-2 lg:px-12"
     >
       <h2 className="m-0 font-serif text-[clamp(44px,5vw,64px)] leading-[0.95] font-normal tracking-[-0.02em]">
         {contact.titre}
@@ -30,7 +30,6 @@ export default async function Footer() {
         <em>{contact.titreFin}</em>
       </h2>
       <div className="flex max-w-[56ch] flex-col items-start gap-4 leading-normal">
-        <p className="m-0">{contact.bio}</p>
         <p className="m-0">{contact.texte}</p>
         <a href={`mailto:${mail}`} className={`${souligne} text-lg break-all`}>
           {mail}
