@@ -65,6 +65,19 @@ const fr = {
     fermer: "Fermer",
     precedente: "Photo précédente",
     suivante: "Photo suivante",
+    // La barre de recherche, au-dessus des photos.
+    recherche: {
+      titre: "Cherchez avec vos mots",
+      texte: "Un modèle d’IA compare votre phrase aux images elles-mêmes, sans mots-clés ni étiquettes. C’est SigLIP 2, de Google, que j’ai ajusté sur un millier de mes photos de voyage. Il choisit ici parmi 200 d’entre elles, et montre toujours les plus proches, même quand rien ne correspond.",
+      champ: "un cheval dans une rue…",
+      chercher: "Chercher",
+      essayer: "Essayez :",
+      attente: "Je cherche… La première recherche peut prendre un moment.",
+      erreur: "La recherche libre ne répond pas. Les exemples marchent toujours.",
+      resultats: "Les plus proches de",
+      resultat: "Résultat",
+      effacer: "Effacer",
+    },
     photos: {
       p0332: { lieu: "Salta, Argentine, pendant la Coupe du monde 2026", description: "Une foule agite des drapeaux argentins dans un parc, à contre-jour" },
       p0413: { lieu: "Purmamarca, Argentine", description: "Un cactus au pied d’une paroi de roche rouge, sous un ciel bleu nuit" },

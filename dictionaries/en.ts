@@ -53,6 +53,19 @@ const en: Dictionary = {
     fermer: "Close",
     precedente: "Previous photo",
     suivante: "Next photo",
+    // La barre de recherche, au-dessus des photos.
+    recherche: {
+      titre: "Search with your own words",
+      texte: "An AI model compares your sentence with the images themselves, with no keywords or tags. It is Google’s SigLIP 2, which I fine-tuned on about a thousand of my travel photos. Here it picks from 200 of them, and always shows the closest ones, even when nothing matches.",
+      champ: "a horse in a street…",
+      chercher: "Search",
+      essayer: "Try:",
+      attente: "Searching… The first search can take a moment.",
+      erreur: "Free search is not responding. The examples still work.",
+      resultats: "Closest to",
+      resultat: "Result",
+      effacer: "Clear",
+    },
     photos: {
       p0332: { lieu: "Salta, Argentina, during the 2026 World Cup", description: "A crowd waving Argentine flags in a park, against the light" },
       p0413: { lieu: "Purmamarca, Argentina", description: "A cactus at the foot of a red rock face, under a deep blue sky" },
