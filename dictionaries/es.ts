@@ -54,6 +54,19 @@ const es: Dictionary = {
     fermer: "Cerrar",
     precedente: "Foto anterior",
     suivante: "Foto siguiente",
+    // La barre de recherche, au-dessus des photos.
+    recherche: {
+      titre: "Busca con tus palabras",
+      texte: "Un modelo de IA compara tu frase con las propias imágenes, sin palabras clave ni etiquetas. Es SigLIP 2, de Google, que ajusté con unas mil de mis fotos de viaje. Aquí elige entre 200 de ellas y siempre muestra las más cercanas, aunque nada coincida.",
+      champ: "un caballo en una calle…",
+      chercher: "Buscar",
+      essayer: "Prueba:",
+      attente: "Buscando… La primera búsqueda puede tardar un momento.",
+      erreur: "La búsqueda libre no responde. Los ejemplos siguen funcionando.",
+      resultats: "Las más cercanas a",
+      resultat: "Resultado",
+      effacer: "Borrar",
+    },
     photos: {
       p0332: { lieu: "Salta, Argentina, durante el Mundial 2026", description: "Una multitud agita banderas argentinas en un parque, a contraluz" },
       p0413: { lieu: "Purmamarca, Argentina", description: "Un cactus al pie de una pared de roca roja, bajo un cielo azul oscuro" },

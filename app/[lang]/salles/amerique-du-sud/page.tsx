@@ -3,9 +3,11 @@ import Link from "next/link";
 import Accrochage from "@/components/Accrochage";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Recherche from "@/components/Recherche";
 import { getDictionary, getLocale } from "@/lib/dictionary";
 import { locales } from "@/lib/i18n";
 import { photos } from "./photos";
+import recherche from "./recherche.json";
 
 /*
  * L'exposition temporaire : une salle obscure, de jour comme de nuit
@@ -45,6 +47,12 @@ export default async function AmeriqueDuSud() {
           </h1>
           <p className="m-0 max-w-[22rem] leading-relaxed text-ink-muted lg:pb-3">{expo.texte}</p>
         </div>
+
+        <Recherche
+          tailles={recherche.photos}
+          exemples={recherche.exemples[locale]}
+          text={{ ...expo.recherche, agrandir: expo.agrandir, fermer: expo.fermer }}
+        />
 
         <Accrochage
           text={{ agrandir: expo.agrandir, fermer: expo.fermer, precedente: expo.precedente, suivante: expo.suivante }}
