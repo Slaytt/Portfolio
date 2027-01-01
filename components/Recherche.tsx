@@ -9,6 +9,11 @@ import { useEffect, useRef, useState } from "react";
  * le relais app/api/recherche/route.ts.
  */
 
+const liens = [
+  { href: "https://github.com/Slaytt/Model_Clips_vlm_photos", label: "GitHub ↗" },
+  { href: "https://huggingface.co/spaces/slayt/recherche-photos", label: "Hugging Face ↗" },
+];
+
 type Props = {
   tailles: Record<string, number[]>; // nom de la photo : [largeur, hauteur]
   exemples: Record<string, string[]>; // phrase : photos, de la plus proche à la moins proche
@@ -90,6 +95,13 @@ export default function Recherche({ tailles, exemples, text }: Props) {
             {text.titre}
           </h2>
           <p className="mt-3 mb-0 text-[15px] leading-relaxed text-ink-muted">{text.texte}</p>
+          <p className="mt-2 mb-0 flex gap-5 text-[15px]">
+            {liens.map(({ href, label }) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-accent">
+                {label}
+              </a>
+            ))}
+          </p>
         </div>
 
         <div className="lg:col-span-7">
